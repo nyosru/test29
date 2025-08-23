@@ -31,6 +31,35 @@ class UserCreationTest extends TestCase
         ]);
     }
 
+
+
+    /** @test */
+    public function it_creates_user_without_phone(): void
+    {
+        $userData = [
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => 'password123'
+            // phone не передаем
+        ];
+
+        $response = $this->postJson('/api/users', $userData);
+
+        $response->assertStatus(201)
+            ->assertJson([
+                'data' => [
+                    'name' => 'Test User',
+                    'email' => 'test@example.com',
+                    'phone' => null
+                ]
+            ]);
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'test@example.com',
+            'phone' => null
+        ]);
+    }
+
     /** @test */
     public function it_stores_correct_timestamps_in_database()
     {
