@@ -6,34 +6,41 @@ use OpenApi\Annotations as OA;
 
 /**
  * @OA\Info(
- *     title="My API",
+ *     title="Laravel API",
  *     version="1.0.0",
- *     description="Описание API",
- *     @OA\Contact(email="support@example.com"),
- *     @OA\License(name="Apache 2.0", url="http://www.apache.org/licenses/LICENSE-2.0.html")
+ *     description="Laravel API documentation"
  * )
  *
- * @OA\Server(
- *     url="http://localhost",
- *     description="Основной сервер API"
+ * @OA\Schema(
+ *     schema="ValidationError",
+ *     type="object",
+ *     @OA\Property(
+ *         property="message",
+ *         type="string",
+ *         example="The given data was invalid."
+ *     ),
+ *     @OA\Property(
+ *         property="errors",
+ *         type="object",
+ *         @OA\AdditionalProperties(
+ *             type="array",
+ *             @OA\Items(type="string")
+ *         )
+ *     )
  * )
- * @OA\Server(
- *     url="https://test29.local",
- *     description="Основной сервер API (локальный 1)"
+ *
+ * @OA\Schema(
+ *     schema="NotFoundError",
+ *     type="object",
+ *     @OA\Property(
+ *         property="message",
+ *         type="string",
+ *         example="Resource not found."
+ *     )
  * )
  */
 
-
 abstract class Controller
 {
-    /**
-     * @OA\Get(
-     *     path="/indexStart",
-     *     @OA\Response(response="200", description="Successful operation")
-     * )
-     */
-    public function indexStart() {
-        // реализация
-    }
 
 }

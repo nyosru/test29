@@ -13,14 +13,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
 
-        $this->call(CarSeeder::class);
+        // это для тестов
+        if (app()->environment('testing')) {
 
+             User::factory(10)->create();
+            User::factory()->create([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]);
+        }
+        // nут уже норм сидирование
+        else {
+            $this->call(CarSeeder::class);
+        }
     }
 }
